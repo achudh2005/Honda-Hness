@@ -69,6 +69,11 @@
             android:name=".media.MediaActionReceiver"
             android:exported="false" />
 
+        <service
+            android:name=".service.RideTrackingService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
     </application>
 
 </manifest>

@@ -73,7 +73,24 @@
     <fragment
         android:id="@+id/ridesFragment"
         android:name="com.achudh.hnesscompanion.ui.rides.RidesFragment"
-        android:label="@string/nav_rides" />
+        android:label="@string/nav_rides">
+        <action
+            android:id="@+id/action_rides_to_detail"
+            app:destination="@id/rideDetailFragment" />
+        <action
+            android:id="@+id/action_rides_to_trips"
+            app:destination="@id/tripPlannerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/rideDetailFragment"
+        android:name="com.achudh.hnesscompanion.ui.rides.RideDetailFragment"
+        android:label="Ride Details" />
+
+    <fragment
+        android:id="@+id/tripPlannerFragment"
+        android:name="com.achudh.hnesscompanion.ui.trips.TripPlannerFragment"
+        android:label="Trip Planner" />
 
     <fragment
         android:id="@+id/settingsFragment"

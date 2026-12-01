@@ -21,10 +21,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.achudh.hnesscompanion.R;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.OdometerEntry;
+import com.achudh.hnesscompanion.data.entity.RideHistory;
 import com.achudh.hnesscompanion.data.entity.UserSettings;
+import com.achudh.hnesscompanion.data.repository.RideRepository;
 import com.achudh.hnesscompanion.databinding.FragmentHomeBinding;
 import com.achudh.hnesscompanion.media.MediaSessionControllerManager;
 import com.achudh.hnesscompanion.media.MusicUiState;
+import com.achudh.hnesscompanion.service.RideTrackingService;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
@@ -39,6 +42,8 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
     private MotorcycleProfile currentProfile;
     private List<OdometerEntry> currentOdometerList;
     private MusicUiState currentMusicState;
+    private RideTrackingService.LiveRideState currentLiveRideState;
+    private RideHistory latestRide;
     private boolean editMode = false;
 
     private final ItemTouchHelper itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(
@@ -109,6 +114,15 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
                     currentMusicState = musicState;
                     renderDashboard();
                 });
+        RideTrackingService.observeLiveState().observe(getViewLifecycleOwner(), rideState -> {
+            currentLiveRideState = rideState;
+            renderDashboard();
+        });
+        new RideRepository(requireContext()).observeLatestCompletedRide()
+                .observe(getViewLifecycleOwner(), ride -> {
+                    latestRide = ride;
+                    renderDashboard();
+                });
     }
 
     @Override
@@ -135,7 +149,8 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
         }
         try {
             List<DashboardCardConfig> configs = DashboardCardConfig.fromJson(currentSettings.dashboardConfigJson);
-            adapter.setData(configs, currentSettings, currentProfile, currentOdometerList, currentMusicState, editMode);
+            adapter.setData(configs, currentSettings, currentProfile, currentOdometerList,
+                    currentMusicState, currentLiveRideState, latestRide, editMode);
 
             binding.progressLoading.setVisibility(View.GONE);
             binding.stateError.setVisibility(View.GONE);

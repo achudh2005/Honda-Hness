@@ -26,9 +26,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.achudh.hnesscompanion.R;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.OdometerEntry;
+import com.achudh.hnesscompanion.data.entity.RideHistory;
 import com.achudh.hnesscompanion.data.entity.UserSettings;
 import com.achudh.hnesscompanion.media.MediaSessionControllerManager;
 import com.achudh.hnesscompanion.media.MusicUiState;
+import com.achudh.hnesscompanion.service.RideTrackingService;
 import com.achudh.hnesscompanion.databinding.ItemDashEditRowBinding;
 import com.achudh.hnesscompanion.databinding.ItemDashInfoBinding;
 import com.achudh.hnesscompanion.databinding.ItemDashMotorcycleBinding;
@@ -79,6 +81,8 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     private UserSettings settings = new UserSettings();
     private MotorcycleProfile profile = new MotorcycleProfile();
     private MusicUiState musicState = new MusicUiState();
+    private RideTrackingService.LiveRideState liveRideState = new RideTrackingService.LiveRideState();
+    private RideHistory latestRide = null;
     private boolean editMode = false;
 
     public DashboardAdapter(DashboardCallbacks callbacks) {
@@ -87,12 +91,15 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
     public void setData(List<DashboardCardConfig> configs, UserSettings settings,
                         MotorcycleProfile profile, List<OdometerEntry> odometerEntries,
-                        MusicUiState musicState, boolean editMode) {
+                        MusicUiState musicState, RideTrackingService.LiveRideState liveRideState,
+                        RideHistory latestRide, boolean editMode) {
         this.allConfigs.clear();
         this.allConfigs.addAll(configs);
         if (settings != null) this.settings = settings;
         if (profile != null) this.profile = profile;
         if (musicState != null) this.musicState = musicState;
+        if (liveRideState != null) this.liveRideState = liveRideState;
+        this.latestRide = latestRide;
         this.recentOdometer.clear();
         if (odometerEntries != null) this.recentOdometer.addAll(odometerEntries);
         this.editMode = editMode;
@@ -270,13 +277,29 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 bindBatteryCard(vh, ctx);
                 break;
             case RIDE_STATUS:
-                vh.binding.tvCardTitle.setText(R.string.dash_ride_none);
-                vh.binding.tvCardBody.setText(R.string.dash_ride_start_hint);
+                if (liveRideState.state == RideTrackingService.State.RECORDING
+                        || liveRideState.state == RideTrackingService.State.PAUSED) {
+                    String prefix = liveRideState.state == RideTrackingService.State.PAUSED ? "Paused" : "Riding (GPS)";
+                    vh.binding.tvCardTitle.setText(prefix);
+                    vh.binding.tvCardBody.setText(
+                            UnitConverter.formatDistance(liveRideState.distanceMetres, settings.distanceUnit)
+                                    + " · " + UnitConverter.formatDuration(liveRideState.durationMillis));
+                } else {
+                    vh.binding.tvCardTitle.setText(R.string.dash_ride_none);
+                    vh.binding.tvCardBody.setText(R.string.dash_ride_start_hint);
+                }
                 vh.itemView.setOnClickListener(v -> callbacks.onOpenRidesTab());
                 break;
             case RECENT_RIDE:
                 vh.binding.tvCardTitle.setText("Recent Ride");
-                vh.binding.tvCardBody.setText(R.string.dash_recent_ride_empty);
+                if (latestRide == null) {
+                    vh.binding.tvCardBody.setText(R.string.dash_recent_ride_empty);
+                } else {
+                    String dt = DateFormat.getDateInstance(DateFormat.MEDIUM).format(new Date(latestRide.startTimeMillis));
+                    vh.binding.tvCardBody.setText(dt + " · "
+                            + UnitConverter.formatDistance(latestRide.distanceMetres, settings.distanceUnit)
+                            + " · " + UnitConverter.formatDuration(latestRide.durationMillis));
+                }
                 vh.itemView.setOnClickListener(v -> callbacks.onOpenRidesTab());
                 break;
             case MAINTENANCE:

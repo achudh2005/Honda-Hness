@@ -17,3 +17,17 @@
 - **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46627382025 — **Green** (2m25s), commit `7581c96`.
 - **Known bugs / workarounds:** None.
 - **Next phase plan:** Phase 2 – Motorcycle Profile (Module F) & Home Dashboard (Module A).
+
+## Phase 2 – Motorcycle Profile (Module F) & Home Dashboard (Module A)
+- **Date:** 2026-12-01
+- **Status:** Completed (CI Green)
+- **Implemented:**
+  - **Module F (Motorcycle Profile):** `MotorcycleProfileFragment`, `MotorcycleProfileViewModel`, `MotorcycleRepository`, `OdometerEntry` Room entity/DAO (DB v2), `OdometerValidator`. Supports Honda H'ness CB350 defaults, system photo picker with app-private downscaled storage & remove option, manual odometer updates ("Entered by you") with lower-reading correction confirmation and full odometer history, registration number privacy masking, purchase date & insurance date validation, and service centre/notes.
+  - **Module A (Home Dashboard):** `HomeFragment`, `HomeViewModel`, `DashboardAdapter`, `DashboardCardConfig`. Implements A1–A19 cards (welcome greeting, motorcycle profile summary, quick music controls with equal-sized Prev/Play/Next + "Open music app", navigation shortcut + long-press saved places, GPS status, Bluetooth audio status, phone battery status with <20% warning colour, ride status, recent ride/maintenance/fuel/notifications empty states, recent activities from odometer log, quick actions grid, weather shortcut, settings shortcut). Includes Edit Dashboard mode (drag-to-reorder, show/hide switches, restore defaults) persisted in `UserSettings.dashboardConfigJson`, plus loading/content/empty/error states.
+- **Partly implemented / blocked:** Quick Music Controls card currently opens the Music tab / default music app; live `MediaSessionManager` playback control & metadata will be wired in Phase 3. Recent Ride, Maintenance, Fuel, Voice, and Documents cards/quick-actions will populate with live data in Phases 4–7.
+- **Tests run:**
+  - Automated: `UnitConverterTest` (4 tests), `OdometerValidatorTest` (5 tests), and `DashboardCardConfigTest` (1 test) passed in GitHub Actions `testDebugUnitTest`.
+  - Real device (iQOO Neo 10): Not tested on device yet.
+- **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46645931993 — **Green** (50s), commit `5805d22`.
+- **Known bugs / workarounds:** None.
+- **Next phase plan:** Phase 3 – Advanced Music Controller (Module B) & Bluetooth and Audio Device Manager (Module J).

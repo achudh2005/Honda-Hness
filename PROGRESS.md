@@ -88,3 +88,19 @@
 - **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46655198903 — **Green** (1m0s), commit `2f6bc19`.
 - **Known bugs / workarounds:** None.
 - **Next phase plan:** Phase 7 (Final Phase) – Call & Notification Management (Module K), Document Manager (Module M), Analytics & Reports (Module N), and Settings / Backup & Restore / Granular Delete (Module O).
+
+## Phase 7 (Final Phase) – Calls & Notifications (K), Documents (M), Analytics (N), Backup & Settings (O)
+- **Date:** 2026-12-01
+- **Status:** Completed (CI Green)
+- **Implemented:**
+  - **Module K (Call & Notification Management):** `NotificationSettingsFragment` + incoming-call notification listener (`Notification.CATEGORY_CALL` only, opt-in) in `MediaNotificationListenerService`, `ANSWER_PHONE_CALLS` permission prompt, quiet hours toggle, system channel settings deep link, and "Send Test Notification".
+  - **Module M (Document Manager):** `DocumentRecord`, `DocumentDao`, `DocumentRepository` (DB v6), `DocumentCryptoHelper` (Android Keystore AES-256-GCM encryption in app-private `files/docs/`), `DocumentManagerFragment` (SAF PDF/image import, `PdfRenderer` & image preview, `FileProvider` share with sensitive-doc warning, optional `BiometricPrompt` lock, search, and delete).
+  - **Module N (Analytics & Reports):** `AnalyticsCalculator` & `AnalyticsFragment` (GPS-recorded ride totals, separate manual odometer display, de-duplicated Fuel/Maintenance/Total expenses, valid average mileage, monthly comparisons with division-by-zero safety, CSV export via SAF).
+  - **Module O (Settings, Backup & Data):** Expanded `SettingsFragment` (Rider Name, km/mi units, INR/USD/EUR currency, Dark/Light/System theme, device info, GitHub link) and `BackupRestoreFragment` (`BackupHelper` `.zip` backup with WAL checkpoint & `metadata.json`, validated restore with automatic safety backup before replacing DB, and granular `"DELETE"`-confirmed data deletion).
+- **Partly implemented / blocked:** Real-device testing on iQOO Neo 10 (including Spotify/YouTube Music, GPS ride tracking, Bluetooth headset, and `MAPS_API_KEY` map rendering) awaits manual APK install by the developer.
+- **Tests run:**
+  - Automated: `AnalyticsCalculatorTest` (2), plus all Phase 1–6 tests (33 total) passed in GitHub Actions `testDebugUnitTest`.
+  - Real device (iQOO Neo 10): Not tested on device yet.
+- **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46678111005 — **Green** (1m6s), commit `7b7eddb`.
+- **Known bugs / workarounds:** None.
+- **Next phase plan:** All 7 phases are complete. Ready for real-device testing on iQOO Neo 10 and optional `v*` tag release.

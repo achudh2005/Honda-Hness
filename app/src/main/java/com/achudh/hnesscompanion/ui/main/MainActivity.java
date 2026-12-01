@@ -1,0 +1,55 @@
+package com.achudh.hnesscompanion.ui.main;
+
+import android.os.Bundle;
+import android.view.View;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.splashscreen.SplashScreen;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.NavigationUI;
+
+import com.achudh.hnesscompanion.R;
+import com.achudh.hnesscompanion.data.repository.SettingsRepository;
+import com.achudh.hnesscompanion.databinding.ActivityMainBinding;
+
+public class MainActivity extends AppCompatActivity {
+
+    private ActivityMainBinding binding;
+    private boolean routedInitialDestination = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen.installSplashScreen(this);
+        super.onCreate(savedInstanceState);
+
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.nav_host_fragment);
+        if (navHostFragment == null) {
+            return;
+        }
+        NavController navController = navHostFragment.getNavController();
+        NavigationUI.setupWithNavController(binding.bottomNav, navController);
+
+        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
+            int id = destination.getId();
+            boolean hideBottomNav = (id == R.id.onboardingFragment || id == R.id.permissionSetupFragment);
+            binding.bottomNav.setVisibility(hideBottomNav ? View.GONE : View.VISIBLE);
+        });
+
+        SettingsRepository settingsRepository = new SettingsRepository(this);
+        settingsRepository.observeSettings().observe(this, settings -> {
+            if (!routedInitialDestination && settings != null) {
+                routedInitialDestination = true;
+                if (!settings.onboardingCompleted
+                        && navController.getCurrentDestination() != null
+                        && navController.getCurrentDestination().getId() == R.id.homeFragment) {
+                    navController.navigate(R.id.onboardingFragment);
+                }
+            }
+        });
+    }
+}

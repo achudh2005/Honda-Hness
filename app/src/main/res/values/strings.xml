@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Honda H\'ness Companion</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_music">Music</string>
+    <string name="nav_navigate">Navigate</string>
+    <string name="nav_rides">Rides</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_title_1">Control Your Music</string>
+    <string name="onboarding_desc_1">Large, thumb-friendly controls for the music app on this phone, with Previous Track always easy to reach.</string>
+    <string name="onboarding_title_2">Navigate &amp; Track Rides</string>
+    <string name="onboarding_desc_2">Plan routes, hand off to Google Maps for full turn-by-turn guidance, and record GPS-based ride stats.</string>
+    <string name="onboarding_title_3">Maintenance, Fuel &amp; Expenses</string>
+    <string name="onboarding_desc_3">Log manually entered odometer readings, full-to-full fuel mileage, service reminders, and expenses without double-counting.</string>
+    <string name="onboarding_title_4">Private &amp; Ride-Safe</string>
+    <string name="onboarding_desc_4">All motorcycle data stays on your device. Never operate your phone while riding.</string>
+
+    <!-- Permission Setup & Reliability -->
+    <string name="permissions_title">Permissions &amp; Reliability</string>
+    <string name="permissions_subtitle">Grant only what you want to use. Every permission is optional and can be changed anytime.</string>
+    <string name="permissions_continue">Continue to Dashboard</string>
+    <string name="perm_status_granted">Granted</string>
+    <string name="perm_status_needed">Not granted</string>
+    <string name="perm_status_optional">Optional</string>
+    <string name="perm_action_grant">Grant</string>
+    <string name="perm_action_settings">Open Settings</string>
+
+    <string name="perm_location_title">Location (While In Use)</string>
+    <string name="perm_location_reason">Needed for ride GPS tracking, navigation, and "Where am I?". Background tracking uses a visible foreground notification.</string>
+    <string name="perm_notifications_title">Notifications</string>
+    <string name="perm_notifications_reason">Needed for the active ride notification, maintenance due alerts, and optional music controls.</string>
+    <string name="perm_notification_listener_title">Notification Listener Access</string>
+    <string name="perm_notification_listener_reason">Allows reading active media playback (Spotify, YouTube Music) on this phone. Other notifications are ignored.</string>
+    <string name="perm_bluetooth_title">Bluetooth Connect</string>
+    <string name="perm_bluetooth_reason">Shows your phone\'s connected Bluetooth audio output (helmet headset or speaker).</string>
+    <string name="perm_mic_title">Microphone (Voice Assistant)</string>
+    <string name="perm_mic_reason">Used only when you tap the microphone button. Never listens in the background.</string>
+    <string name="perm_battery_title">Battery Optimisation Exemption</string>
+    <string name="perm_battery_reason">Recommended on iQOO / OriginOS phones so ride tracking and reminders are not stopped in the background.</string>
+
+    <!-- iQOO / OriginOS Guide -->
+    <string name="iqoo_guide_title">Keep the App Reliable (iQOO / OriginOS)</string>
+    <string name="iqoo_guide_steps">To prevent aggressive background killing on iQOO phones:\n1. Tap "Open App Info" below.\n2. Enable Auto-start if available.\n3. Set Battery usage to Unrestricted / High background power.\n4. Lock the app in your Recents screen during long rides.</string>
+    <string name="open_app_info">Open App Info</string>
+
+    <!-- Common States -->
+    <string name="state_loading">Loading…</string>
+    <string name="state_retry">Retry</string>
+    <string name="state_error_generic">Something went wrong. Please try again.</string>
+
+    <!-- Placeholders for Phase 1 Tabs -->
+    <string name="home_placeholder_title">Honda H\'ness CB350</string>
+    <string name="home_placeholder_subtitle">Phase 1 foundation ready. Dashboard cards will arrive in Phase 2.</string>
+    <string name="music_placeholder_subtitle">Controls the music app on this phone. Full media controller arrives in Phase 3.</string>
+    <string name="nav_placeholder_subtitle">Smart navigation and Google Maps hand-off arrive in Phase 5.</string>
+    <string name="rides_placeholder_subtitle">GPS-based ride tracking and Trip Planner arrive in Phase 4.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme_label">Appearance</string>
+    <string name="settings_theme_dark">Dark (Default)</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_permissions_item">Permissions &amp; iQOO Reliability</string>
+    <string name="settings_app_version">Version %1$s</string>
+    <string name="settings_repo_info">Open-source local-first companion for Honda H\'ness CB350.</string>
+
+    <!-- Safety Disclaimer -->
+    <string name="safety_notice">Safety: Never operate your phone while riding. Set up routes and start rides before moving.</string>
+</resources>

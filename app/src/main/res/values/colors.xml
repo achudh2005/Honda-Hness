@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Honda H'ness Red Accent (accessible contrast) -->
+    <color name="honda_red">#D32F2F</color>
+    <color name="honda_red_light">#EF5350</color>
+    <color name="honda_red_dark">#B71C1C</color>
+
+    <!-- Light Theme Surface & Text -->
+    <color name="light_background">#F7F7F9</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_surface_variant">#ECEEF2</color>
+    <color name="light_on_background">#141619</color>
+    <color name="light_on_surface">#141619</color>
+    <color name="light_on_surface_variant">#4A5058</color>
+    <color name="light_outline">#D0D5DD</color>
+
+    <!-- Dark Theme Surface & Text (Default) -->
+    <color name="dark_background">#0F1115</color>
+    <color name="dark_surface">#181B22</color>
+    <color name="dark_surface_variant">#232833</color>
+    <color name="dark_on_background">#F3F4F6</color>
+    <color name="dark_on_surface">#F3F4F6</color>
+    <color name="dark_on_surface_variant">#B0B7C3</color>
+    <color name="dark_outline">#323946</color>
+
+    <!-- Status Colors -->
+    <color name="status_ok">#2E7D32</color>
+    <color name="status_ok_light">#66BB6A</color>
+    <color name="status_warning">#ED6C02</color>
+    <color name="status_warning_light">#FFA726</color>
+    <color name="status_error">#D32F2F</color>
+    <color name="status_error_light">#EF5350</color>
+
+    <color name="splash_background">#0F1115</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

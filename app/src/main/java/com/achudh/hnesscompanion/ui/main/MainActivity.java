@@ -42,7 +42,10 @@ public class MainActivity extends AppCompatActivity {
                     || id == R.id.bluetoothManagerFragment
                     || id == R.id.rideDetailFragment
                     || id == R.id.tripPlannerFragment
-                    || id == R.id.voiceAssistantFragment);
+                    || id == R.id.voiceAssistantFragment
+                    || id == R.id.maintenanceFragment
+                    || id == R.id.fuelFragment
+                    || id == R.id.expenseFragment);
             binding.bottomNav.setVisibility(hideBottomNav ? View.GONE : View.VISIBLE);
         });
 

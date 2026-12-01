@@ -47,6 +47,15 @@
         <action
             android:id="@+id/action_home_to_voice"
             app:destination="@id/voiceAssistantFragment" />
+        <action
+            android:id="@+id/action_home_to_maintenance"
+            app:destination="@id/maintenanceFragment" />
+        <action
+            android:id="@+id/action_home_to_fuel"
+            app:destination="@id/fuelFragment" />
+        <action
+            android:id="@+id/action_home_to_expense"
+            app:destination="@id/expenseFragment" />
     </fragment>
 
     <fragment
@@ -103,6 +112,21 @@
         android:id="@+id/tripPlannerFragment"
         android:name="com.achudh.hnesscompanion.ui.trips.TripPlannerFragment"
         android:label="Trip Planner" />
+
+    <fragment
+        android:id="@+id/maintenanceFragment"
+        android:name="com.achudh.hnesscompanion.ui.maintenance.MaintenanceFragment"
+        android:label="Maintenance" />
+
+    <fragment
+        android:id="@+id/fuelFragment"
+        android:name="com.achudh.hnesscompanion.ui.fuel.FuelFragment"
+        android:label="Fuel &amp; Mileage" />
+
+    <fragment
+        android:id="@+id/expenseFragment"
+        android:name="com.achudh.hnesscompanion.ui.expense.ExpenseFragment"
+        android:label="Expenses" />
 
     <fragment
         android:id="@+id/settingsFragment"

@@ -8,6 +8,8 @@ import android.os.Build;
 import com.achudh.hnesscompanion.data.db.AppDatabase;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.UserSettings;
+import com.achudh.hnesscompanion.data.repository.MaintenanceRepository;
+import com.achudh.hnesscompanion.notifications.MaintenanceCheckWorker;
 import com.achudh.hnesscompanion.util.AppExecutors;
 import com.achudh.hnesscompanion.util.ThemeManager;
 
@@ -27,6 +29,8 @@ public class HnessApplication extends Application {
         ThemeManager.applyTheme(ThemeManager.THEME_DARK);
         createNotificationChannels();
         initializeDefaults();
+        new MaintenanceRepository(this).ensureDefaultReminders();
+        MaintenanceCheckWorker.scheduleDaily(this);
     }
 
     private void initializeDefaults() {

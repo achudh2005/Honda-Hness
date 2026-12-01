@@ -61,6 +61,9 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         void onOpenPermissions();
         void onOpenBluetoothManager();
         void onOpenVoiceAssistant();
+        void onOpenMaintenance();
+        void onOpenFuel();
+        void onOpenExpenses();
         void onOpenLocationSettings();
         void onOpenWeather();
         void onQuickActionPlaceholder(String featureName);
@@ -239,8 +242,8 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             QuickActionsVH vh = (QuickActionsVH) holder;
             vh.binding.qaStartRide.setOnClickListener(v -> callbacks.onOpenRidesTab());
             vh.binding.qaBikeProfile.setOnClickListener(v -> callbacks.onOpenMotorcycleProfile());
-            vh.binding.qaAddFuel.setOnClickListener(v -> callbacks.onQuickActionPlaceholder("Fuel Manager (Phase 6)"));
-            vh.binding.qaAddService.setOnClickListener(v -> callbacks.onQuickActionPlaceholder("Maintenance (Phase 6)"));
+            vh.binding.qaAddFuel.setOnClickListener(v -> callbacks.onOpenFuel());
+            vh.binding.qaAddService.setOnClickListener(v -> callbacks.onOpenMaintenance());
             vh.binding.qaVoice.setOnClickListener(v -> callbacks.onOpenVoiceAssistant());
             vh.binding.qaDocuments.setOnClickListener(v -> callbacks.onQuickActionPlaceholder("Documents (Phase 7)"));
             return;
@@ -305,11 +308,16 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 break;
             case MAINTENANCE:
                 vh.binding.tvCardTitle.setText("Maintenance");
-                vh.binding.tvCardBody.setText(R.string.dash_maint_empty);
+                vh.binding.tvCardBody.setText("Tap to view reminders & service history");
+                vh.itemView.setOnClickListener(v -> callbacks.onOpenMaintenance());
                 break;
             case FUEL:
-                vh.binding.tvCardTitle.setText("Fuel & Mileage");
-                vh.binding.tvCardBody.setText(R.string.dash_fuel_empty);
+                vh.binding.tvCardTitle.setText("Fuel & Expenses");
+                vh.binding.tvCardBody.setText("Tap to log fuel & view mileage");
+                vh.binding.btnCardAction.setVisibility(View.VISIBLE);
+                vh.binding.btnCardAction.setText("Expenses");
+                vh.binding.btnCardAction.setOnClickListener(v -> callbacks.onOpenExpenses());
+                vh.itemView.setOnClickListener(v -> callbacks.onOpenFuel());
                 break;
             case RECENT_ACTIVITIES:
                 vh.binding.tvCardTitle.setText("Recent Activities");

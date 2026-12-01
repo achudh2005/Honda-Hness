@@ -246,6 +246,27 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
     }
 
     @Override
+    public void onOpenMaintenance() {
+        if (getView() != null) {
+            Navigation.findNavController(getView()).navigate(R.id.action_home_to_maintenance);
+        }
+    }
+
+    @Override
+    public void onOpenFuel() {
+        if (getView() != null) {
+            Navigation.findNavController(getView()).navigate(R.id.action_home_to_fuel);
+        }
+    }
+
+    @Override
+    public void onOpenExpenses() {
+        if (getView() != null) {
+            Navigation.findNavController(getView()).navigate(R.id.action_home_to_expense);
+        }
+    }
+
+    @Override
     public void onOpenLocationSettings() {
         try {
             startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));

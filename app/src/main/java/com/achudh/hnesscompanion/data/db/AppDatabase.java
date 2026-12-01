@@ -6,12 +6,19 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
+import com.achudh.hnesscompanion.data.dao.ExpenseDao;
+import com.achudh.hnesscompanion.data.dao.FuelDao;
+import com.achudh.hnesscompanion.data.dao.MaintenanceDao;
 import com.achudh.hnesscompanion.data.dao.MotorcycleProfileDao;
 import com.achudh.hnesscompanion.data.dao.NavigationDao;
 import com.achudh.hnesscompanion.data.dao.OdometerEntryDao;
 import com.achudh.hnesscompanion.data.dao.RideDao;
 import com.achudh.hnesscompanion.data.dao.TripDao;
 import com.achudh.hnesscompanion.data.dao.UserSettingsDao;
+import com.achudh.hnesscompanion.data.entity.ExpenseRecord;
+import com.achudh.hnesscompanion.data.entity.FuelRecord;
+import com.achudh.hnesscompanion.data.entity.MaintenanceRecord;
+import com.achudh.hnesscompanion.data.entity.MaintenanceReminder;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.OdometerEntry;
 import com.achudh.hnesscompanion.data.entity.RideHistory;
@@ -32,9 +39,13 @@ import com.achudh.hnesscompanion.data.entity.UserSettings;
                 TripPlan.class,
                 TripStop.class,
                 SavedDestination.class,
-                RouteHistory.class
+                RouteHistory.class,
+                ExpenseRecord.class,
+                FuelRecord.class,
+                MaintenanceRecord.class,
+                MaintenanceReminder.class
         },
-        version = 4,
+        version = 5,
         exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -52,6 +63,12 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract TripDao tripDao();
 
     public abstract NavigationDao navigationDao();
+
+    public abstract ExpenseDao expenseDao();
+
+    public abstract FuelDao fuelDao();
+
+    public abstract MaintenanceDao maintenanceDao();
 
     public static AppDatabase getInstance(Context context) {
         if (instance == null) {

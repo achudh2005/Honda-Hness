@@ -45,7 +45,11 @@ public class MainActivity extends AppCompatActivity {
                     || id == R.id.voiceAssistantFragment
                     || id == R.id.maintenanceFragment
                     || id == R.id.fuelFragment
-                    || id == R.id.expenseFragment);
+                    || id == R.id.expenseFragment
+                    || id == R.id.documentManagerFragment
+                    || id == R.id.notificationSettingsFragment
+                    || id == R.id.analyticsFragment
+                    || id == R.id.backupRestoreFragment);
             binding.bottomNav.setVisibility(hideBottomNav ? View.GONE : View.VISIBLE);
         });
 

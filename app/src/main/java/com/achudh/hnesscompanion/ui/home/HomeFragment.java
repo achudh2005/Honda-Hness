@@ -267,6 +267,13 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
     }
 
     @Override
+    public void onOpenDocuments() {
+        if (getView() != null) {
+            Navigation.findNavController(getView()).navigate(R.id.action_home_to_documents);
+        }
+    }
+
+    @Override
     public void onOpenLocationSettings() {
         try {
             startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));

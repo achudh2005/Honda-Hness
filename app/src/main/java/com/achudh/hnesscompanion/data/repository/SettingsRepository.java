@@ -74,6 +74,23 @@ public class SettingsRepository {
         });
     }
 
+    public void setDistanceUnit(String unit) {
+        executors.diskIO().execute(() -> {
+            UserSettings current = getOrCreate();
+            current.distanceUnit = unit;
+            settingsDao.upsert(current);
+        });
+    }
+
+    public void setCurrency(String code, String symbol) {
+        executors.diskIO().execute(() -> {
+            UserSettings current = getOrCreate();
+            current.currencyCode = code;
+            current.currencySymbol = symbol;
+            settingsDao.upsert(current);
+        });
+    }
+
     private UserSettings getOrCreate() {
         UserSettings current = settingsDao.getSettingsSync();
         return current != null ? current : new UserSettings();

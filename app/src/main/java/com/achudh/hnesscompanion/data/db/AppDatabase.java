@@ -6,6 +6,7 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
+import com.achudh.hnesscompanion.data.dao.DocumentDao;
 import com.achudh.hnesscompanion.data.dao.ExpenseDao;
 import com.achudh.hnesscompanion.data.dao.FuelDao;
 import com.achudh.hnesscompanion.data.dao.MaintenanceDao;
@@ -15,6 +16,7 @@ import com.achudh.hnesscompanion.data.dao.OdometerEntryDao;
 import com.achudh.hnesscompanion.data.dao.RideDao;
 import com.achudh.hnesscompanion.data.dao.TripDao;
 import com.achudh.hnesscompanion.data.dao.UserSettingsDao;
+import com.achudh.hnesscompanion.data.entity.DocumentRecord;
 import com.achudh.hnesscompanion.data.entity.ExpenseRecord;
 import com.achudh.hnesscompanion.data.entity.FuelRecord;
 import com.achudh.hnesscompanion.data.entity.MaintenanceRecord;
@@ -43,9 +45,10 @@ import com.achudh.hnesscompanion.data.entity.UserSettings;
                 ExpenseRecord.class,
                 FuelRecord.class,
                 MaintenanceRecord.class,
-                MaintenanceReminder.class
+                MaintenanceReminder.class,
+                DocumentRecord.class
         },
-        version = 5,
+        version = 6,
         exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -69,6 +72,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract FuelDao fuelDao();
 
     public abstract MaintenanceDao maintenanceDao();
+
+    public abstract DocumentDao documentDao();
 
     public static AppDatabase getInstance(Context context) {
         if (instance == null) {

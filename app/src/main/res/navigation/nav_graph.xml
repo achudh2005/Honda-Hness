@@ -56,6 +56,9 @@
         <action
             android:id="@+id/action_home_to_expense"
             app:destination="@id/expenseFragment" />
+        <action
+            android:id="@+id/action_home_to_documents"
+            app:destination="@id/documentManagerFragment" />
     </fragment>
 
     <fragment
@@ -135,6 +138,38 @@
         <action
             android:id="@+id/action_settings_to_permissions"
             app:destination="@id/permissionSetupFragment" />
+        <action
+            android:id="@+id/action_settings_to_analytics"
+            app:destination="@id/analyticsFragment" />
+        <action
+            android:id="@+id/action_settings_to_documents"
+            app:destination="@id/documentManagerFragment" />
+        <action
+            android:id="@+id/action_settings_to_notifications"
+            app:destination="@id/notificationSettingsFragment" />
+        <action
+            android:id="@+id/action_settings_to_backup"
+            app:destination="@id/backupRestoreFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/analyticsFragment"
+        android:name="com.achudh.hnesscompanion.ui.analytics.AnalyticsFragment"
+        android:label="Analytics &amp; Reports" />
+
+    <fragment
+        android:id="@+id/documentManagerFragment"
+        android:name="com.achudh.hnesscompanion.ui.documents.DocumentManagerFragment"
+        android:label="Documents" />
+
+    <fragment
+        android:id="@+id/notificationSettingsFragment"
+        android:name="com.achudh.hnesscompanion.ui.notifications.NotificationSettingsFragment"
+        android:label="Calls &amp; Notifications" />
+
+    <fragment
+        android:id="@+id/backupRestoreFragment"
+        android:name="com.achudh.hnesscompanion.ui.settings.BackupRestoreFragment"
+        android:label="Backup &amp; Data" />
 
 </navigation>

@@ -1,20 +1,7 @@
 package com.achudh.hnesscompanion.ui.bluetooth;
 
 import android.Manifest;
-import android.annotation.SuppressLint;
-import android.bluetooth.BluetoothA2dp;
-import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothDevice;
-import android.bluetooth.BluetoothHeadset;
-import android.bluetooth.BluetoothManager;
-import android.bluetooth.BluetoothProfile;
-import android.content.BroadcastReceiver;
-import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.PackageManager;
-import android.media.AudioDeviceCallback;
-import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.os.Build;
@@ -25,6 +12,8 @@ import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -35,62 +24,27 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
+import com.achudh.hnesscompanion.R;
+import com.achudh.hnesscompanion.bluetooth.BluetoothStateManager;
 import com.achudh.hnesscompanion.databinding.FragmentBluetoothManagerBinding;
-import com.achudh.hnesscompanion.media.MediaSessionControllerManager;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.text.DateFormat;
+import java.util.Date;
 
 /**
- * Module J: Phone Bluetooth & Audio Device Manager.
+ * Module J + Phase 11C: Dual-device Bluetooth Connections panel, Role Labelling, and Audio Test.
  */
 public class BluetoothManagerFragment extends Fragment {
 
     private FragmentBluetoothManagerBinding binding;
-    private BluetoothAdapter bluetoothAdapter;
-    private BluetoothProfile a2dpProxy;
-    private BluetoothProfile headsetProxy;
-    private AudioManager audioManager;
+    private BluetoothStateManager btManager;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private final ActivityResultLauncher<String> btPermLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> refreshState());
-
-    private final BroadcastReceiver btReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            refreshState();
-        }
-    };
-
-    private final AudioDeviceCallback audioCallback = new AudioDeviceCallback() {
-        @Override
-        public void onAudioDevicesAdded(AudioDeviceInfo[] addedDevices) {
-            refreshState();
-        }
-
-        @Override
-        public void onAudioDevicesRemoved(AudioDeviceInfo[] removedDevices) {
-            refreshState();
-        }
-    };
-
-    private final BluetoothProfile.ServiceListener profileListener = new BluetoothProfile.ServiceListener() {
-        @Override
-        public void onServiceConnected(int profile, BluetoothProfile proxy) {
-            if (profile == BluetoothProfile.A2DP) a2dpProxy = proxy;
-            if (profile == BluetoothProfile.HEADSET) headsetProxy = proxy;
-            refreshState();
-        }
-
-        @Override
-        public void onServiceDisconnected(int profile) {
-            if (profile == BluetoothProfile.A2DP) a2dpProxy = null;
-            if (profile == BluetoothProfile.HEADSET) headsetProxy = null;
-            refreshState();
-        }
-    };
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(),
+                    granted -> btManager.refresh());
 
     @Nullable
     @Override
@@ -103,10 +57,7 @@ public class BluetoothManagerFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        Context ctx = requireContext();
-        BluetoothManager bm = (BluetoothManager) ctx.getSystemService(Context.BLUETOOTH_SERVICE);
-        bluetoothAdapter = bm != null ? bm.getAdapter() : null;
-        audioManager = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+        btManager = BluetoothStateManager.getInstance(requireContext());
 
         binding.btnBack.setOnClickListener(v -> Navigation.findNavController(v).navigateUp());
         binding.btnOpenBtSettings.setOnClickListener(v -> {
@@ -135,109 +86,117 @@ public class BluetoothManagerFragment extends Fragment {
                     .setPositiveButton(android.R.string.ok, null)
                     .show();
         });
+
+        btManager.observeState().observe(getViewLifecycleOwner(), this::renderSnapshot);
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        Context ctx = requireContext();
-        IntentFilter filter = new IntentFilter();
-        filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
-        filter.addAction(BluetoothDevice.ACTION_ACL_CONNECTED);
-        filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
-        filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
-        filter.addAction(BluetoothHeadset.ACTION_CONNECTION_STATE_CHANGED);
-        ctx.registerReceiver(btReceiver, filter);
-
-        if (audioManager != null) {
-            audioManager.registerAudioDeviceCallback(audioCallback, mainHandler);
-        }
-        if (bluetoothAdapter != null && hasBtPermission()) {
-            bluetoothAdapter.getProfileProxy(ctx, profileListener, BluetoothProfile.A2DP);
-            bluetoothAdapter.getProfileProxy(ctx, profileListener, BluetoothProfile.HEADSET);
-        }
-        refreshState();
+        btManager.refresh();
     }
 
-    @Override
-    public void onPause() {
-        super.onPause();
-        Context ctx = requireContext();
-        try {
-            ctx.unregisterReceiver(btReceiver);
-        } catch (Exception ignored) {
-        }
-        if (audioManager != null) {
-            audioManager.unregisterAudioDeviceCallback(audioCallback);
-        }
-        if (bluetoothAdapter != null) {
-            if (a2dpProxy != null) bluetoothAdapter.closeProfileProxy(BluetoothProfile.A2DP, a2dpProxy);
-            if (headsetProxy != null) bluetoothAdapter.closeProfileProxy(BluetoothProfile.HEADSET, headsetProxy);
-        }
-    }
+    private void renderSnapshot(BluetoothStateManager.BluetoothSnapshot snap) {
+        if (binding == null || snap == null) return;
 
-    private boolean hasBtPermission() {
-        return Build.VERSION.SDK_INT < Build.VERSION_CODES.S
-                || ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_CONNECT)
-                == PackageManager.PERMISSION_GRANTED;
-    }
+        binding.tvAudioRoute.setText("Active audio route: " + snap.activeAudioRoute);
+        binding.tvTestInfo.setText("Plays a short tone on the media stream (" + snap.activeAudioRoute + ").");
 
-    @SuppressLint("MissingPermission")
-    private void refreshState() {
-        if (binding == null) return;
-        String route = MediaSessionControllerManager.getInstance(requireContext()).resolveAudioRouteLabel();
-        binding.tvAudioRoute.setText("Active audio route: " + route);
-        binding.tvTestInfo.setText("Plays a short tone on the media stream (" + route + ").");
+        if (snap.bikeUnit != null) {
+            binding.tvBikeUnitStatus.setText("Bike unit (" + snap.bikeUnit.name + "): "
+                    + (snap.bikeUnit.connected ? "Connected to this phone" : "Disconnected"));
+            binding.tvBikeUnitStatus.setTextColor(ContextCompat.getColor(requireContext(),
+                    snap.bikeUnit.connected ? R.color.status_ok_light : R.color.dark_on_surface_variant));
+        } else {
+            binding.tvBikeUnitStatus.setText("Bike unit: Not labelled (tap a paired device below)");
+            binding.tvBikeUnitStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.dark_on_surface_variant));
+        }
 
-        if (bluetoothAdapter == null) {
+        if (snap.headset != null) {
+            binding.tvHeadsetStatus.setText("Headset (" + snap.headset.name + "): "
+                    + (snap.headset.connected ? "Connected (" + snap.headset.profilesLabel + ")" : "Disconnected"));
+            binding.tvHeadsetStatus.setTextColor(ContextCompat.getColor(requireContext(),
+                    snap.headset.connected ? R.color.status_ok_light : R.color.dark_on_surface_variant));
+        } else {
+            binding.tvHeadsetStatus.setText("Headset: Not labelled (tap a paired device below)");
+            binding.tvHeadsetStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.dark_on_surface_variant));
+        }
+
+        binding.bondedDevicesContainer.removeAllViews();
+
+        if (!snap.supported) {
             binding.tvBtStatus.setText("Bluetooth is not supported on this device.");
             binding.btnBtPermission.setVisibility(View.GONE);
             binding.tvConnectedDevices.setText("No Bluetooth adapter.");
             return;
         }
-
-        if (!hasBtPermission()) {
-            binding.tvBtStatus.setText("Bluetooth Connect permission is needed to read connected audio devices.");
+        if (!snap.permissionGranted) {
+            binding.tvBtStatus.setText("Bluetooth Connect permission is needed to read paired & connected devices.");
             binding.btnBtPermission.setVisibility(View.VISIBLE);
-            binding.tvConnectedDevices.setText("Grant permission to list connected devices.");
+            binding.tvConnectedDevices.setText("Grant permission to see paired devices.");
             return;
         }
 
         binding.btnBtPermission.setVisibility(View.GONE);
-        if (!bluetoothAdapter.isEnabled()) {
+        if (!snap.enabled) {
             binding.tvBtStatus.setText("Phone Bluetooth is OFF");
-            binding.tvConnectedDevices.setText("Turn on Bluetooth to connect a headset.");
+            binding.tvConnectedDevices.setText("Turn on Bluetooth to monitor connections.");
             return;
         }
 
         binding.tvBtStatus.setText("Phone Bluetooth is ON");
-        List<String> lines = new ArrayList<>();
-        if (a2dpProxy != null) {
-            for (BluetoothDevice d : a2dpProxy.getConnectedDevices()) {
-                lines.add("• " + safeName(d) + " (Media / A2DP)");
-            }
+        if (snap.devices.isEmpty()) {
+            binding.tvConnectedDevices.setText("No paired Bluetooth devices found.");
+            return;
         }
-        if (headsetProxy != null) {
-            for (BluetoothDevice d : headsetProxy.getConnectedDevices()) {
-                lines.add("• " + safeName(d) + " (Calls / HFP)");
-            }
-        }
-        if (lines.isEmpty()) {
-            binding.tvConnectedDevices.setText("No Bluetooth audio device currently connected.");
-        } else {
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < lines.size(); i++) {
-                if (i > 0) sb.append("\n");
-                sb.append(lines.get(i));
-            }
-            binding.tvConnectedDevices.setText(sb.toString());
+        binding.tvConnectedDevices.setText("");
+
+        DateFormat tf = DateFormat.getTimeInstance(DateFormat.SHORT);
+        for (BluetoothStateManager.DeviceStatus d : snap.devices) {
+            LinearLayout row = new LinearLayout(requireContext());
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setPadding(0, 10, 0, 10);
+
+            LinearLayout info = new LinearLayout(requireContext());
+            info.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            info.setLayoutParams(lp);
+
+            TextView name = new TextView(requireContext());
+            name.setText(d.name + " [" + BluetoothStateManager.roleDisplayName(d.role) + "]");
+            name.setTextSize(15f);
+            name.setTextColor(ContextCompat.getColor(requireContext(), R.color.dark_on_surface));
+            info.addView(name);
+
+            TextView sub = new TextView(requireContext());
+            String changed = d.lastChangedMillis > 0 ? " · Changed " + tf.format(new Date(d.lastChangedMillis)) : "";
+            sub.setText((d.connected ? "Connected" : "Disconnected") + " · " + d.profilesLabel + changed);
+            sub.setTextColor(ContextCompat.getColor(requireContext(),
+                    d.connected ? R.color.status_ok_light : R.color.dark_on_surface_variant));
+            info.addView(sub);
+
+            MaterialButton btnRole = new MaterialButton(
+                    requireContext(), null, com.google.android.material.R.attr.borderlessButtonStyle);
+            btnRole.setText("Set Role");
+            btnRole.setOnClickListener(v -> showRolePicker(d));
+
+            row.addView(info);
+            row.addView(btnRole);
+            binding.bondedDevicesContainer.addView(row);
         }
     }
 
-    @SuppressLint("MissingPermission")
-    private static String safeName(BluetoothDevice d) {
-        String name = d.getName();
-        return (name != null && !name.isEmpty()) ? name : "Bluetooth Device";
+    private void showRolePicker(BluetoothStateManager.DeviceStatus device) {
+        String[] labels = {"Bike unit", "Headset", "Other"};
+        String[] roles = {
+                BluetoothStateManager.ROLE_BIKE,
+                BluetoothStateManager.ROLE_HEADSET,
+                BluetoothStateManager.ROLE_OTHER
+        };
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Label \"" + device.name + "\"")
+                .setItems(labels, (d, which) -> btManager.setDeviceRole(device.address, roles[which]))
+                .show();
     }
 
     private void playTestTone() {

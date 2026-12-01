@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.achudh.hnesscompanion.R;
+import com.achudh.hnesscompanion.bluetooth.BluetoothStateManager;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.OdometerEntry;
 import com.achudh.hnesscompanion.data.entity.RideHistory;
@@ -44,6 +45,7 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
     private MusicUiState currentMusicState;
     private RideTrackingService.LiveRideState currentLiveRideState;
     private RideHistory latestRide;
+    private BluetoothStateManager.BluetoothSnapshot currentBtSnapshot;
     private boolean editMode = false;
 
     private final ItemTouchHelper itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(
@@ -123,6 +125,11 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
                     latestRide = ride;
                     renderDashboard();
                 });
+        BluetoothStateManager.getInstance(requireContext()).observeState()
+                .observe(getViewLifecycleOwner(), bt -> {
+                    currentBtSnapshot = bt;
+                    renderDashboard();
+                });
     }
 
     @Override
@@ -150,7 +157,7 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
         try {
             List<DashboardCardConfig> configs = DashboardCardConfig.fromJson(currentSettings.dashboardConfigJson);
             adapter.setData(configs, currentSettings, currentProfile, currentOdometerList,
-                    currentMusicState, currentLiveRideState, latestRide, editMode);
+                    currentMusicState, currentLiveRideState, latestRide, currentBtSnapshot, editMode);
 
             binding.progressLoading.setVisibility(View.GONE);
             binding.stateError.setVisibility(View.GONE);

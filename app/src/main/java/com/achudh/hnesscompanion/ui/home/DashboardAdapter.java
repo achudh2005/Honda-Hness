@@ -24,6 +24,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.achudh.hnesscompanion.R;
+import com.achudh.hnesscompanion.bluetooth.BluetoothStateManager;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.OdometerEntry;
 import com.achudh.hnesscompanion.data.entity.RideHistory;
@@ -88,6 +89,7 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     private MusicUiState musicState = new MusicUiState();
     private RideTrackingService.LiveRideState liveRideState = new RideTrackingService.LiveRideState();
     private RideHistory latestRide = null;
+    private BluetoothStateManager.BluetoothSnapshot btSnapshot = new BluetoothStateManager.BluetoothSnapshot();
     private boolean editMode = false;
 
     public DashboardAdapter(DashboardCallbacks callbacks) {
@@ -97,13 +99,15 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     public void setData(List<DashboardCardConfig> configs, UserSettings settings,
                         MotorcycleProfile profile, List<OdometerEntry> odometerEntries,
                         MusicUiState musicState, RideTrackingService.LiveRideState liveRideState,
-                        RideHistory latestRide, boolean editMode) {
+                        RideHistory latestRide, BluetoothStateManager.BluetoothSnapshot btSnapshot,
+                        boolean editMode) {
         this.allConfigs.clear();
         this.allConfigs.addAll(configs);
         if (settings != null) this.settings = settings;
         if (profile != null) this.profile = profile;
         if (musicState != null) this.musicState = musicState;
         if (liveRideState != null) this.liveRideState = liveRideState;
+        if (btSnapshot != null) this.btSnapshot = btSnapshot;
         this.latestRide = latestRide;
         this.recentOdometer.clear();
         if (odometerEntries != null) this.recentOdometer.addAll(odometerEntries);
@@ -375,35 +379,37 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
     private void bindBluetoothCard(InfoVH vh, Context ctx) {
         vh.binding.tvCardTitle.setText("Phone Bluetooth & Audio");
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                && ContextCompat.checkSelfPermission(ctx, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+        if (!btSnapshot.permissionGranted) {
             vh.binding.tvCardBody.setText(R.string.dash_bt_perm);
             vh.itemView.setOnClickListener(v -> callbacks.onOpenPermissions());
             return;
         }
-        BluetoothManager bm = (BluetoothManager) ctx.getSystemService(Context.BLUETOOTH_SERVICE);
-        BluetoothAdapter adapter = bm != null ? bm.getAdapter() : null;
-        if (adapter == null || !adapter.isEnabled()) {
+        if (!btSnapshot.supported || !btSnapshot.enabled) {
             vh.binding.tvCardBody.setText(R.string.dash_bt_off);
             return;
         }
-        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        String connectedName = null;
-        if (am != null) {
-            for (AudioDeviceInfo dev : am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
-                int t = dev.getType();
-                if (t == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || t == AudioDeviceInfo.TYPE_BLE_HEADSET
-                        || t == AudioDeviceInfo.TYPE_BLUETOOTH_SCO) {
-                    connectedName = dev.getProductName() != null ? dev.getProductName().toString() : "Bluetooth Audio";
-                    break;
-                }
+        StringBuilder sb = new StringBuilder();
+        if (btSnapshot.bikeUnit != null) {
+            sb.append("Bike unit (").append(btSnapshot.bikeUnit.name).append("): ")
+                    .append(btSnapshot.bikeUnit.connected ? "Connected" : "Disconnected");
+        }
+        if (btSnapshot.headset != null) {
+            if (sb.length() > 0) sb.append("\n");
+            sb.append("Headset (").append(btSnapshot.headset.name).append("): ")
+                    .append(btSnapshot.headset.connected ? "Connected" : "Disconnected");
+        }
+        if (sb.length() == 0) {
+            int connectedCount = 0;
+            for (BluetoothStateManager.DeviceStatus d : btSnapshot.devices) {
+                if (d.connected) connectedCount++;
+            }
+            if (connectedCount > 0) {
+                sb.append(connectedCount).append(" Bluetooth device(s) connected · Tap to label Bike/Headset");
+            } else {
+                sb.append("Audio route: ").append(btSnapshot.activeAudioRoute).append(" · Tap to manage");
             }
         }
-        if (connectedName != null) {
-            vh.binding.tvCardBody.setText(ctx.getString(R.string.dash_bt_connected, connectedName));
-        } else {
-            vh.binding.tvCardBody.setText(R.string.dash_bt_on_none);
-        }
+        vh.binding.tvCardBody.setText(sb.toString());
     }
 
     private void bindBatteryCard(InfoVH vh, Context ctx) {

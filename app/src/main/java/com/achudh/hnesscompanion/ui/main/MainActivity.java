@@ -1,6 +1,7 @@
 package com.achudh.hnesscompanion.ui.main;
 
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,6 +13,7 @@ import androidx.navigation.ui.NavigationUI;
 import com.achudh.hnesscompanion.R;
 import com.achudh.hnesscompanion.data.repository.SettingsRepository;
 import com.achudh.hnesscompanion.databinding.ActivityMainBinding;
+import com.achudh.hnesscompanion.media.MediaSessionControllerManager;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -64,5 +66,21 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        MediaSessionControllerManager mediaMgr = MediaSessionControllerManager.getInstance(this);
+        if (keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
+            mediaMgr.playPause();
+            return true;
+        } else if (keyCode == KeyEvent.KEYCODE_MEDIA_NEXT) {
+            mediaMgr.skipToNext();
+            return true;
+        } else if (keyCode == KeyEvent.KEYCODE_MEDIA_PREVIOUS) {
+            mediaMgr.skipToPrevious();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
     }
 }

@@ -5,6 +5,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.os.Build;
 
+import com.achudh.hnesscompanion.bluetooth.BluetoothStateManager;
 import com.achudh.hnesscompanion.data.db.AppDatabase;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.UserSettings;
@@ -31,6 +32,7 @@ public class HnessApplication extends Application {
         initializeDefaults();
         new MaintenanceRepository(this).ensureDefaultReminders();
         MaintenanceCheckWorker.scheduleDaily(this);
+        BluetoothStateManager.getInstance(this);
     }
 
     private void initializeDefaults() {

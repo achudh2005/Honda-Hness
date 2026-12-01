@@ -2,6 +2,7 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
+    id("jacoco")
 }
 
 val localProperties = Properties().apply {
@@ -38,6 +39,12 @@ android {
         }
     }
 
+    sourceSets {
+        getByName("androidTest") {
+            assets.srcDirs("$projectDir/schemas")
+        }
+    }
+
     flavorDimensions += "distribution"
     productFlavors {
         create("sideload") {
@@ -63,6 +70,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -76,6 +86,13 @@ android {
         }
     }
 
+    lint {
+        abortOnError = false
+        warningsAsErrors = false
+        htmlReport = true
+        xmlReport = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -85,6 +102,23 @@ android {
         viewBinding = true
         buildConfig = true
     }
+}
+
+tasks.register<JacocoReport>("jacocoTestReport") {
+    dependsOn("testFullDebugUnitTest")
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+    val fileFilter = listOf("**/R.class", "**/R$*.class", "**/BuildConfig.*", "**/Manifest*.*", "**/*Binding*.*")
+    val javaTree = fileTree("${buildDir}/intermediates/javac/fullDebug/compileFullDebugJavaWithJavac/classes") {
+        exclude(fileFilter)
+    }
+    sourceDirectories.setFrom(files("src/main/java"))
+    classDirectories.setFrom(files(javaTree))
+    executionData.setFrom(fileTree(buildDir) {
+        include("outputs/unit_test_code_coverage/fullDebugUnitTest/testFullDebugUnitTest.exec")
+    })
 }
 
 dependencies {
@@ -112,6 +146,14 @@ dependencies {
     implementation("com.google.android.gms:play-services-maps:19.0.0")
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 
+    debugImplementation("com.squareup.leakcanary:leakcanary-android:2.14")
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("androidx.arch.core:core-testing:2.2.0")
+
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:rules:1.6.2")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
 }

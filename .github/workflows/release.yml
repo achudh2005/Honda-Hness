@@ -31,23 +31,23 @@ jobs:
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.jks
 
-      - name: Build Signed Release APK
+      - name: Build Signed Release APK & Play Store AAB
         env:
           MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleRelease --stacktrace
+        run: gradle assembleSideloadRelease bundleSideloadRelease assembleFullRelease --stacktrace
 
       - name: Compute SHA-256 Checksum
         run: |
-          cd app/build/outputs/apk/release
-          sha256sum *.apk > checksums.sha256
+          sha256sum app/build/outputs/apk/sideload/release/*.apk app/build/outputs/bundle/sideloadRelease/*.aab > checksums.sha256
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            app/build/outputs/apk/release/*.apk
-            app/build/outputs/apk/release/checksums.sha256
+            app/build/outputs/apk/sideload/release/*.apk
+            app/build/outputs/bundle/sideloadRelease/*.aab
+            checksums.sha256
           generate_release_notes: true

@@ -36,13 +36,43 @@ jobs:
               -dname "CN=HondaHnessCompanion, O=Achudh, L=Kochi, C=IN"
           fi
 
-      - name: Build Signed Release APKs and Run Unit Tests
+      - name: Run Unit Tests, JaCoCo Coverage, Lint, and Build Release APKs
         env:
           MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'hnessrelease123' }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'hness' }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'hnessrelease123' }}
-        run: gradle testFullDebugUnitTest assembleSideloadRelease assembleFullRelease --stacktrace
+        run: |
+          gradle testFullDebugUnitTest jacocoTestReport lintSideloadRelease assembleSideloadRelease assembleFullRelease --stacktrace
+
+      - name: Print JaCoCo Coverage Summary
+        run: |
+          python3 -c "
+          import xml.etree.ElementTree as ET
+          tree = ET.parse('app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml')
+          root = tree.getroot()
+          for c in root.findall('counter'):
+            t, m, cov = c.attrib['type'], int(c.attrib['missed']), int(c.attrib['covered'])
+            pct = (cov * 100.0 / (m + cov)) if (m + cov) > 0 else 0.0
+            print(f'{t}: {cov}/{m+cov} ({pct:.1f}%)')
+          "
+
+      - name: Security & Privacy Scan on Sideload Release APK
+        run: |
+          APK="app/build/outputs/apk/sideload/release/app-sideload-release.apk"
+          MANIFEST="app/build/intermediates/merged_manifest/sideloadRelease/processSideloadReleaseManifest/AndroidManifest.xml"
+          echo "Checking merged manifest for forbidden permissions..."
+          for PERM in BLUETOOTH_SCAN READ_CALL_LOG READ_CONTACTS ACCESS_BACKGROUND_LOCATION BIND_NOTIFICATION_LISTENER_SERVICE; do
+            if grep -q "$PERM" "$MANIFEST"; then
+              echo "ERROR: Forbidden permission $PERM found in sideloadRelease manifest!"
+              exit 1
+            fi
+          done
+          if unzip -l "$APK" | grep -E '\.(jks|keystore)$'; then
+            echo "ERROR: Keystore leaked inside APK!"
+            exit 1
+          fi
+          echo "Security & Privacy APK scan PASSED."
 
       - name: Upload Sideload-Safe Signed Release APK
         uses: actions/upload-artifact@v4
@@ -56,4 +86,13 @@ jobs:
         with:
           name: app-full-release-apk
           path: app/build/outputs/apk/full/release/app-full-release.apk
+          retention-days: 30
+
+      - name: Upload Lint & Coverage Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-reports
+          path: |
+            app/build/reports/lint-results-sideloadRelease.html
+            app/build/reports/jacoco/jacocoTestReport/
           retention-days: 30

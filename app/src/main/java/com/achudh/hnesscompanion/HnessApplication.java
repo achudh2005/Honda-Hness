@@ -4,6 +4,7 @@ import android.app.Application;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.os.Build;
+import android.os.StrictMode;
 
 import com.achudh.hnesscompanion.bluetooth.BluetoothStateManager;
 import com.achudh.hnesscompanion.data.db.AppDatabase;
@@ -26,6 +27,19 @@ public class HnessApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        if (BuildConfig.DEBUG) {
+            StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
+                    .detectDiskReads()
+                    .detectDiskWrites()
+                    .detectNetwork()
+                    .penaltyLog()
+                    .build());
+            StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
+                    .detectLeakedSqlLiteObjects()
+                    .detectLeakedClosableObjects()
+                    .penaltyLog()
+                    .build());
+        }
         // Default to dark theme immediately to prevent light flash before DB read
         ThemeManager.applyTheme(ThemeManager.THEME_DARK);
         createNotificationChannels();

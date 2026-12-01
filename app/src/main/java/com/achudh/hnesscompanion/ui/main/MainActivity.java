@@ -38,7 +38,8 @@ public class MainActivity extends AppCompatActivity {
             int id = destination.getId();
             boolean hideBottomNav = (id == R.id.onboardingFragment
                     || id == R.id.permissionSetupFragment
-                    || id == R.id.motorcycleProfileFragment);
+                    || id == R.id.motorcycleProfileFragment
+                    || id == R.id.bluetoothManagerFragment);
             binding.bottomNav.setVisibility(hideBottomNav ? View.GONE : View.VISIBLE);
         });
 

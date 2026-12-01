@@ -41,6 +41,9 @@
         <action
             android:id="@+id/action_home_to_permissions"
             app:destination="@id/permissionSetupFragment" />
+        <action
+            android:id="@+id/action_home_to_bluetooth"
+            app:destination="@id/bluetoothManagerFragment" />
     </fragment>
 
     <fragment
@@ -51,7 +54,16 @@
     <fragment
         android:id="@+id/musicFragment"
         android:name="com.achudh.hnesscompanion.ui.music.MusicFragment"
-        android:label="@string/nav_music" />
+        android:label="@string/nav_music">
+        <action
+            android:id="@+id/action_music_to_bluetooth"
+            app:destination="@id/bluetoothManagerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/bluetoothManagerFragment"
+        android:name="com.achudh.hnesscompanion.ui.bluetooth.BluetoothManagerFragment"
+        android:label="Bluetooth &amp; Audio" />
 
     <fragment
         android:id="@+id/navigateFragment"

@@ -27,6 +27,8 @@ import com.achudh.hnesscompanion.R;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.OdometerEntry;
 import com.achudh.hnesscompanion.data.entity.UserSettings;
+import com.achudh.hnesscompanion.media.MediaSessionControllerManager;
+import com.achudh.hnesscompanion.media.MusicUiState;
 import com.achudh.hnesscompanion.databinding.ItemDashEditRowBinding;
 import com.achudh.hnesscompanion.databinding.ItemDashInfoBinding;
 import com.achudh.hnesscompanion.databinding.ItemDashMotorcycleBinding;
@@ -55,6 +57,7 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         void onOpenRidesTab();
         void onOpenSettingsTab();
         void onOpenPermissions();
+        void onOpenBluetoothManager();
         void onOpenLocationSettings();
         void onOpenWeather();
         void onQuickActionPlaceholder(String featureName);
@@ -75,6 +78,7 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
     private UserSettings settings = new UserSettings();
     private MotorcycleProfile profile = new MotorcycleProfile();
+    private MusicUiState musicState = new MusicUiState();
     private boolean editMode = false;
 
     public DashboardAdapter(DashboardCallbacks callbacks) {
@@ -82,11 +86,13 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     }
 
     public void setData(List<DashboardCardConfig> configs, UserSettings settings,
-                        MotorcycleProfile profile, List<OdometerEntry> odometerEntries, boolean editMode) {
+                        MotorcycleProfile profile, List<OdometerEntry> odometerEntries,
+                        MusicUiState musicState, boolean editMode) {
         this.allConfigs.clear();
         this.allConfigs.addAll(configs);
         if (settings != null) this.settings = settings;
         if (profile != null) this.profile = profile;
+        if (musicState != null) this.musicState = musicState;
         this.recentOdometer.clear();
         if (odometerEntries != null) this.recentOdometer.addAll(odometerEntries);
         this.editMode = editMode;
@@ -199,9 +205,23 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         if (holder instanceof MusicVH) {
             MusicVH vh = (MusicVH) holder;
-            vh.binding.btnPrev.setOnClickListener(v -> callbacks.onOpenMusicTab());
-            vh.binding.btnPlayPause.setOnClickListener(v -> callbacks.onOpenMusicTab());
-            vh.binding.btnNext.setOnClickListener(v -> callbacks.onOpenMusicTab());
+            MediaSessionControllerManager mediaMgr = MediaSessionControllerManager.getInstance(ctx);
+            boolean hasActiveSession = musicState.status != MusicUiState.Status.NO_SESSION
+                    && musicState.status != MusicUiState.Status.ACCESS_NEEDED;
+
+            if (musicState.title.isEmpty()) {
+                vh.binding.tvSongTitle.setText(R.string.dash_music_none);
+                vh.binding.tvSongArtist.setText(R.string.dash_music_subtitle);
+            } else {
+                vh.binding.tvSongTitle.setText(musicState.title);
+                vh.binding.tvSongArtist.setText(musicState.artist.isEmpty() ? musicState.appLabel : musicState.artist);
+            }
+
+            vh.binding.btnPlayPause.setText(musicState.status == MusicUiState.Status.PLAYING ? "Pause" : "Play");
+            vh.binding.btnOpenMusicApp.setVisibility(hasActiveSession ? View.GONE : View.VISIBLE);
+            vh.binding.btnPrev.setOnClickListener(v -> mediaMgr.skipToPrevious());
+            vh.binding.btnPlayPause.setOnClickListener(v -> mediaMgr.playPause());
+            vh.binding.btnNext.setOnClickListener(v -> mediaMgr.skipToNext());
             vh.binding.btnOpenMusicApp.setOnClickListener(v -> callbacks.onOpenMusicApp());
             vh.itemView.setOnClickListener(v -> callbacks.onOpenMusicTab());
             return;
@@ -244,6 +264,7 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 break;
             case BT_STATUS:
                 bindBluetoothCard(vh, ctx);
+                vh.itemView.setOnClickListener(v -> callbacks.onOpenBluetoothManager());
                 break;
             case BATTERY_STATUS:
                 bindBatteryCard(vh, ctx);

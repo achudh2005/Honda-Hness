@@ -23,6 +23,8 @@ import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.OdometerEntry;
 import com.achudh.hnesscompanion.data.entity.UserSettings;
 import com.achudh.hnesscompanion.databinding.FragmentHomeBinding;
+import com.achudh.hnesscompanion.media.MediaSessionControllerManager;
+import com.achudh.hnesscompanion.media.MusicUiState;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
@@ -36,6 +38,7 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
     private UserSettings currentSettings;
     private MotorcycleProfile currentProfile;
     private List<OdometerEntry> currentOdometerList;
+    private MusicUiState currentMusicState;
     private boolean editMode = false;
 
     private final ItemTouchHelper itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(
@@ -101,6 +104,11 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
             currentOdometerList = list;
             renderDashboard();
         });
+        MediaSessionControllerManager.getInstance(requireContext()).observeState()
+                .observe(getViewLifecycleOwner(), musicState -> {
+                    currentMusicState = musicState;
+                    renderDashboard();
+                });
     }
 
     @Override
@@ -127,7 +135,7 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
         }
         try {
             List<DashboardCardConfig> configs = DashboardCardConfig.fromJson(currentSettings.dashboardConfigJson);
-            adapter.setData(configs, currentSettings, currentProfile, currentOdometerList, editMode);
+            adapter.setData(configs, currentSettings, currentProfile, currentOdometerList, currentMusicState, editMode);
 
             binding.progressLoading.setVisibility(View.GONE);
             binding.stateError.setVisibility(View.GONE);
@@ -205,6 +213,13 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
     public void onOpenPermissions() {
         if (getView() != null) {
             Navigation.findNavController(getView()).navigate(R.id.action_home_to_permissions);
+        }
+    }
+
+    @Override
+    public void onOpenBluetoothManager() {
+        if (getView() != null) {
+            Navigation.findNavController(getView()).navigate(R.id.action_home_to_bluetooth);
         }
     }
 

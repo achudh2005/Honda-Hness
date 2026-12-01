@@ -7,16 +7,19 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
 import com.achudh.hnesscompanion.data.dao.MotorcycleProfileDao;
+import com.achudh.hnesscompanion.data.dao.OdometerEntryDao;
 import com.achudh.hnesscompanion.data.dao.UserSettingsDao;
 import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
+import com.achudh.hnesscompanion.data.entity.OdometerEntry;
 import com.achudh.hnesscompanion.data.entity.UserSettings;
 
 @Database(
         entities = {
                 UserSettings.class,
-                MotorcycleProfile.class
+                MotorcycleProfile.class,
+                OdometerEntry.class
         },
-        version = 1,
+        version = 2,
         exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -26,6 +29,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract UserSettingsDao userSettingsDao();
 
     public abstract MotorcycleProfileDao motorcycleProfileDao();
+
+    public abstract OdometerEntryDao odometerEntryDao();
 
     public static AppDatabase getInstance(Context context) {
         if (instance == null) {

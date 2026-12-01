@@ -34,7 +34,19 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.achudh.hnesscompanion.ui.home.HomeFragment"
-        android:label="@string/nav_home" />
+        android:label="@string/nav_home">
+        <action
+            android:id="@+id/action_home_to_profile"
+            app:destination="@id/motorcycleProfileFragment" />
+        <action
+            android:id="@+id/action_home_to_permissions"
+            app:destination="@id/permissionSetupFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/motorcycleProfileFragment"
+        android:name="com.achudh.hnesscompanion.ui.profile.MotorcycleProfileFragment"
+        android:label="@string/profile_title" />
 
     <fragment
         android:id="@+id/musicFragment"

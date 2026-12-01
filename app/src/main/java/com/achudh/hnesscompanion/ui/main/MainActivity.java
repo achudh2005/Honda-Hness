@@ -36,7 +36,9 @@ public class MainActivity extends AppCompatActivity {
 
         navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
             int id = destination.getId();
-            boolean hideBottomNav = (id == R.id.onboardingFragment || id == R.id.permissionSetupFragment);
+            boolean hideBottomNav = (id == R.id.onboardingFragment
+                    || id == R.id.permissionSetupFragment
+                    || id == R.id.motorcycleProfileFragment);
             binding.bottomNav.setVisibility(hideBottomNav ? View.GONE : View.VISIBLE);
         });
 

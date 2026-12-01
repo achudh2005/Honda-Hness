@@ -36,10 +36,7 @@ public class SettingsRepository {
 
     public void setThemeMode(String themeMode) {
         executors.diskIO().execute(() -> {
-            UserSettings current = settingsDao.getSettingsSync();
-            if (current == null) {
-                current = new UserSettings();
-            }
+            UserSettings current = getOrCreate();
             current.themeMode = themeMode;
             settingsDao.upsert(current);
         });
@@ -47,12 +44,38 @@ public class SettingsRepository {
 
     public void setOnboardingCompleted(boolean completed) {
         executors.diskIO().execute(() -> {
-            UserSettings current = settingsDao.getSettingsSync();
-            if (current == null) {
-                current = new UserSettings();
-            }
+            UserSettings current = getOrCreate();
             current.onboardingCompleted = completed;
             settingsDao.upsert(current);
         });
+    }
+
+    public void updateDashboardConfigJson(String json) {
+        executors.diskIO().execute(() -> {
+            UserSettings current = getOrCreate();
+            current.dashboardConfigJson = json != null ? json : "";
+            settingsDao.upsert(current);
+        });
+    }
+
+    public void setMaskRegistrationNumber(boolean mask) {
+        executors.diskIO().execute(() -> {
+            UserSettings current = getOrCreate();
+            current.maskRegistrationNumber = mask;
+            settingsDao.upsert(current);
+        });
+    }
+
+    public void updateRiderName(String name) {
+        executors.diskIO().execute(() -> {
+            UserSettings current = getOrCreate();
+            current.riderName = name != null ? name.trim() : "";
+            settingsDao.upsert(current);
+        });
+    }
+
+    private UserSettings getOrCreate() {
+        UserSettings current = settingsDao.getSettingsSync();
+        return current != null ? current : new UserSettings();
     }
 }

@@ -74,4 +74,80 @@
 
     <!-- Safety Disclaimer -->
     <string name="safety_notice">Safety: Never operate your phone while riding. Set up routes and start rides before moving.</string>
+
+    <!-- Module F: Motorcycle Profile -->
+    <string name="profile_title">Motorcycle Profile</string>
+    <string name="profile_photo_change">Change photo</string>
+    <string name="profile_photo_remove">Remove</string>
+    <string name="profile_odometer_label">Current Odometer (Entered by you)</string>
+    <string name="profile_update_odometer">Update odometer</string>
+    <string name="profile_odometer_not_set">Not set yet</string>
+    <string name="profile_odometer_history">Odometer History</string>
+    <string name="profile_odometer_empty">No odometer updates yet. Tap "Update odometer" to log your first reading.</string>
+    <string name="profile_nickname">Motorcycle Name *</string>
+    <string name="profile_brand">Brand</string>
+    <string name="profile_model">Model</string>
+    <string name="profile_reg_number">Registration Number</string>
+    <string name="profile_mask_reg">Mask registration number on dashboard</string>
+    <string name="profile_model_year">Model Year</string>
+    <string name="profile_purchase_date">Purchase Date</string>
+    <string name="profile_insurance_section">Insurance Details</string>
+    <string name="profile_insurance_provider">Insurance Provider</string>
+    <string name="profile_insurance_policy">Policy Number</string>
+    <string name="profile_insurance_start">Start Date</string>
+    <string name="profile_insurance_expiry">Expiry Date</string>
+    <string name="profile_insurance_premium">Premium (INR)</string>
+    <string name="profile_service_section">Service Information</string>
+    <string name="profile_service_centre">Preferred Service Centre</string>
+    <string name="profile_notes">Notes</string>
+    <string name="profile_save">Save Profile</string>
+    <string name="profile_saved">Motorcycle profile saved</string>
+    <string name="profile_pick_date">Tap to pick date</string>
+    <string name="profile_err_nickname">Motorcycle name is required</string>
+    <string name="profile_err_year">Enter a valid year (1990–next year)</string>
+    <string name="profile_err_purchase_future">Purchase date cannot be in the future</string>
+    <string name="profile_err_insurance_dates">Expiry date must be after start date</string>
+    <string name="odometer_dialog_title">Update Odometer (km)</string>
+    <string name="odometer_dialog_hint">Current reading (km)</string>
+    <string name="odometer_dialog_note_hint">Note (optional)</string>
+    <string name="odometer_err_invalid">Enter a valid odometer reading in km</string>
+    <string name="odometer_correction_title">Lower Odometer Reading</string>
+    <string name="odometer_correction_msg">This reading (%1$s) is lower than your last reading (%2$s). Save as a correction?</string>
+    <string name="odometer_correction_badge">Correction</string>
+
+    <!-- Module A: Home Dashboard -->
+    <string name="dash_edit">Edit dashboard</string>
+    <string name="dash_done_editing">Done</string>
+    <string name="dash_restore_defaults">Restore defaults</string>
+    <string name="dash_welcome_morning">Good morning</string>
+    <string name="dash_welcome_afternoon">Good afternoon</string>
+    <string name="dash_welcome_evening">Good evening</string>
+    <string name="dash_welcome_named">%1$s, %2$s</string>
+    <string name="dash_music_none">No music playing</string>
+    <string name="dash_music_open_app">Open music app</string>
+    <string name="dash_music_subtitle">Controls the music app on this phone</string>
+    <string name="dash_nav_title">Navigation</string>
+    <string name="dash_nav_desc">Tap to open map. Long-press for saved places.</string>
+    <string name="dash_gps_ready">GPS ready</string>
+    <string name="dash_gps_off">Location off – tap to enable</string>
+    <string name="dash_gps_perm">Permission needed</string>
+    <string name="dash_bt_perm">Bluetooth permission needed</string>
+    <string name="dash_bt_off">Phone Bluetooth is off</string>
+    <string name="dash_bt_on_none">Phone Bluetooth on – no audio device</string>
+    <string name="dash_bt_connected">Connected audio: %1$s</string>
+    <string name="dash_battery_title">Phone Battery</string>
+    <string name="dash_battery_charging">%1$d%% · Charging</string>
+    <string name="dash_battery_discharging">%1$d%% · On battery</string>
+    <string name="dash_ride_none">No ride in progress</string>
+    <string name="dash_ride_start_hint">Tap to open Ride Tracking</string>
+    <string name="dash_recent_ride_empty">No rides recorded yet. Start your first GPS-based ride in Rides.</string>
+    <string name="dash_maint_empty">No maintenance reminders yet. Schedule tracking arrives in Phase 6.</string>
+    <string name="dash_fuel_empty">Add 2 full-tank fills to see mileage (Fuel Manager arrives in Phase 6).</string>
+    <string name="dash_activities_empty">No recent activity yet.</string>
+    <string name="dash_notifications_empty">All caught up. No pending reminders.</string>
+    <string name="dash_weather_title">Weather</string>
+    <string name="dash_weather_open">Open weather</string>
+    <string name="dash_settings_title">Settings &amp; Personalisation</string>
+    <string name="dash_settings_desc">Theme, units, backup, and iQOO reliability</string>
+    <string name="dash_quick_actions_title">Quick Actions</string>
 </resources>

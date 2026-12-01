@@ -22,6 +22,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
+import com.achudh.hnesscompanion.BuildConfig;
 import com.achudh.hnesscompanion.R;
 import com.achudh.hnesscompanion.databinding.FragmentPermissionSetupBinding;
 import com.achudh.hnesscompanion.databinding.ItemPermissionRowBinding;
@@ -99,15 +100,17 @@ public class PermissionSetupFragment extends Fragment {
             );
         }
 
-        // 3. Notification Listener Access (for Music Controller)
-        Set<String> enabledListeners = NotificationManagerCompat.getEnabledListenerPackages(ctx);
-        boolean hasListener = enabledListeners.contains(ctx.getPackageName());
-        addPermissionRow(
-                R.string.perm_notification_listener_title,
-                R.string.perm_notification_listener_reason,
-                hasListener,
-                this::openNotificationListenerSettings
-        );
+        // 3. Notification Listener Access (only in full flavor)
+        if (BuildConfig.HAS_NOTIFICATION_LISTENER) {
+            Set<String> enabledListeners = NotificationManagerCompat.getEnabledListenerPackages(ctx);
+            boolean hasListener = enabledListeners.contains(ctx.getPackageName());
+            addPermissionRow(
+                    R.string.perm_notification_listener_title,
+                    R.string.perm_notification_listener_reason,
+                    hasListener,
+                    this::openNotificationListenerSettings
+            );
+        }
 
         // 4. Bluetooth Connect (Android 12+)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

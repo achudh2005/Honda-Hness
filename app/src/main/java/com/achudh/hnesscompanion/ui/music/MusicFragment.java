@@ -20,6 +20,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
+import com.achudh.hnesscompanion.BuildConfig;
 import com.achudh.hnesscompanion.R;
 import com.achudh.hnesscompanion.databinding.FragmentMusicBinding;
 import com.achudh.hnesscompanion.media.KnownMusicApps;
@@ -168,7 +169,8 @@ public class MusicFragment extends Fragment {
         latestState = s;
 
         binding.cardAccessBanner.setVisibility(
-                s.status == MusicUiState.Status.ACCESS_NEEDED ? View.VISIBLE : View.GONE);
+                BuildConfig.HAS_NOTIFICATION_LISTENER && s.status == MusicUiState.Status.ACCESS_NEEDED
+                        ? View.VISIBLE : View.GONE);
 
         binding.chipAudioRoute.setText(s.audioRouteLabel);
         binding.chipSourceApp.setText(s.appLabel.isEmpty() ? "No active app" : s.appLabel);

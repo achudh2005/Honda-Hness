@@ -23,8 +23,8 @@ android {
         applicationId = "com.achudh.hnesscompanion"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-alpha"
+        versionCode = 2
+        versionName = "0.2.0-beta"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -38,21 +38,34 @@ android {
         }
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("sideload") {
+            dimension = "distribution"
+            buildConfigField("boolean", "HAS_NOTIFICATION_LISTENER", "false")
+        }
+        create("full") {
+            dimension = "distribution"
+            buildConfigField("boolean", "HAS_NOTIFICATION_LISTENER", "true")
+        }
+    }
+
     signingConfigs {
         create("release") {
             val keystoreFile = file("release.jks")
             if (keystoreFile.exists()) {
                 storeFile = keystoreFile
-                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
-                keyAlias = System.getenv("KEY_ALIAS") ?: ""
-                keyPassword = System.getenv("KEY_PASSWORD") ?: ""
+                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "hnessrelease123"
+                keyAlias = System.getenv("KEY_ALIAS") ?: "hness"
+                keyPassword = System.getenv("KEY_PASSWORD") ?: "hnessrelease123"
             }
         }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -23,13 +23,6 @@
     <!-- Bluetooth audio device status (Android 12+) -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
-    <!-- Optional call handling (no call log or contacts permissions) -->
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
-
-    <!-- Battery optimization exemption request (iQOO / OriginOS reliability) -->
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-
     <application
         android:name=".HnessApplication"
         android:allowBackup="false"

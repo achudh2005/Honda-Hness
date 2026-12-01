@@ -90,10 +90,7 @@ public class NotificationSettingsFragment extends Fragment {
 
     private void refreshCallPerm() {
         if (binding == null) return;
-        boolean granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.O
-                || ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ANSWER_PHONE_CALLS)
-                == PackageManager.PERMISSION_GRANTED;
-        binding.btnGrantCallPerm.setVisibility(granted ? View.GONE : View.VISIBLE);
+        binding.btnGrantCallPerm.setVisibility(View.GONE);
     }
 
     private void sendTestNotification() {

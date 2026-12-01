@@ -170,9 +170,7 @@ public class PermissionSetupFragment extends Fragment {
 
     private void requestIgnoreBatteryOptimizations() {
         try {
-            Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
-            intent.setData(Uri.parse("package:" + requireContext().getPackageName()));
-            startActivity(intent);
+            startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
         } catch (Exception ignored) {
             openAppSettings();
         }

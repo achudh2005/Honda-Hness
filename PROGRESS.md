@@ -31,3 +31,17 @@
 - **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46645931993 — **Green** (50s), commit `5805d22`.
 - **Known bugs / workarounds:** None.
 - **Next phase plan:** Phase 3 – Advanced Music Controller (Module B) & Bluetooth and Audio Device Manager (Module J).
+
+## Phase 3 – Advanced Music Controller (Module B) & Bluetooth and Audio Device Manager (Module J)
+- **Date:** 2026-12-01
+- **Status:** Completed (CI Green)
+- **Implemented:**
+  - **Module B (Advanced Music Controller):** `MediaNotificationListenerService`, `MediaSessionControllerManager`, `MusicUiState`, `KnownMusicApps`, `MediaActionReceiver`, `MusicFragment`, and live Home Dashboard `MUSIC` card (`A3–A6`). Includes Notification Listener access onboarding banner, large equal-sized Previous / Play-Pause / Next controls (Previous always visible), Smart Previous toggle, volume slider + Vol-/Vol+ synced with hardware volume, downscaled artwork + title/artist/album, interpolated progress bar + seek, preferred app picker, MediaStyle lock-screen mirror notification toggle, and media-key fallback ("basic mode").
+  - **Module J (Bluetooth & Audio Device Manager):** `BluetoothManagerFragment` with scope disclaimer ("manages Bluetooth on your phone and its audio outputs"), phone Bluetooth status, `BLUETOOTH_CONNECT` permission handling, connected A2DP/HFP device list, active audio route label, live `BroadcastReceiver` + `AudioDeviceCallback` updates, ToneGenerator audio output test with "Did you hear it?" troubleshooting, and A2DP/HFP/reconnection guidance.
+- **Partly implemented / blocked:** Shuffle/Repeat buttons are omitted unless advertised by the active `MediaController`; Spotify/YouTube Music real-device behaviour needs manual verification on iQOO Neo 10.
+- **Tests run:**
+  - Automated: `UnitConverterTest` (4), `OdometerValidatorTest` (5), `DashboardCardConfigTest` (1), and `MusicUiStateTest` (4) passed in GitHub Actions `testDebugUnitTest`.
+  - Real device (iQOO Neo 10): Not tested on device yet.
+- **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46650803149 — **Green** (1m4s), commit `19fdec4`.
+- **Known bugs / workarounds:** None.
+- **Next phase plan:** Phase 4 – Ride Tracking (Module E) & Trip Planner (Module L).

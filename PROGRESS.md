@@ -45,3 +45,17 @@
 - **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46650803149 — **Green** (1m4s), commit `19fdec4`.
 - **Known bugs / workarounds:** None.
 - **Next phase plan:** Phase 4 – Ride Tracking (Module E) & Trip Planner (Module L).
+
+## Phase 4 – Ride Tracking (Module E) & Trip Planner (Module L)
+- **Date:** 2026-12-01
+- **Status:** Completed (CI Green)
+- **Implemented:**
+  - **Module E (Ride Tracking):** `RideHistory`, `RideLocation`, `RideDao`, `RideRepository` (DB v3), `RideTrackingService` (foreground `location` service with IDLE/RECORDING/PAUSED/STOPPED state machine, monotonic duration, batched Room writes, persistent notification with Pause/Resume/Stop), `RidePointFilter` (accuracy <= 30 m, speed <= 200 km/h, stationary drift filter, segment-safe pause handling), `GeoUtils` (Haversine & Douglas-Peucker simplification), `RoutePreviewView`, `RidesFragment` (live stats, short-ride <100m prompt, interrupted-ride crash recovery, Day/Week/Month/Year bar chart, history), `RideDetailFragment` (polyline preview, speed-over-time line chart, editable name/notes, CSV & GPX 1.1 export via SAF, share, delete), and live Home Dashboard `RIDE_STATUS` & `RECENT_RIDE` cards.
+  - **Module L (Trip Planner):** `TripPlan`, `TripStop`, `TripDao`, `TripRepository`, `TripPlannerFragment` (create/edit/delete trips with ordered stops, favourites filter, GPX waypoint export via SAF, text summary share, and Google Maps two-wheeler navigation hand-off).
+- **Partly implemented / blocked:** Trip distance/duration estimation via Google Routes API will be wired in Phase 5 (currently uses local/offline mode without `MAPS_API_KEY`).
+- **Tests run:**
+  - Automated: `RidePointFilterTest` (4), `GeoUtilsTest` (2), `RideExportHelperTest` (2), plus all Phase 1–3 tests (22 total) passed in GitHub Actions `testDebugUnitTest`.
+  - Real device (iQOO Neo 10): Not tested on device yet.
+- **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46652310206 — **Green** (57s), commit `63e4031`.
+- **Known bugs / workarounds:** None.
+- **Next phase plan:** Phase 5 – Smart Navigation (Module C) & Voice Assistant (Module D).

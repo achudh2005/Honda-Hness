@@ -1,0 +1,8 @@
+[
+  {"elementType": "geometry", "stylers": [{"color": "#1d222b"}]},
+  {"elementType": "labels.text.fill", "stylers": [{"color": "#9aa3b2"}]},
+  {"elementType": "labels.text.stroke", "stylers": [{"color": "#14171d"}]},
+  {"featureType": "road", "elementType": "geometry", "stylers": [{"color": "#2c3340"}]},
+  {"featureType": "road.highway", "elementType": "geometry", "stylers": [{"color": "#3d4657"}]},
+  {"featureType": "water", "elementType": "geometry", "stylers": [{"color": "#0f141c"}]}
+]

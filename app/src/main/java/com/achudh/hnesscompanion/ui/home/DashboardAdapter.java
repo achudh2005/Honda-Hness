@@ -60,6 +60,7 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         void onOpenSettingsTab();
         void onOpenPermissions();
         void onOpenBluetoothManager();
+        void onOpenVoiceAssistant();
         void onOpenLocationSettings();
         void onOpenWeather();
         void onQuickActionPlaceholder(String featureName);
@@ -240,7 +241,7 @@ public class DashboardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             vh.binding.qaBikeProfile.setOnClickListener(v -> callbacks.onOpenMotorcycleProfile());
             vh.binding.qaAddFuel.setOnClickListener(v -> callbacks.onQuickActionPlaceholder("Fuel Manager (Phase 6)"));
             vh.binding.qaAddService.setOnClickListener(v -> callbacks.onQuickActionPlaceholder("Maintenance (Phase 6)"));
-            vh.binding.qaVoice.setOnClickListener(v -> callbacks.onQuickActionPlaceholder("Voice Assistant (Phase 5)"));
+            vh.binding.qaVoice.setOnClickListener(v -> callbacks.onOpenVoiceAssistant());
             vh.binding.qaDocuments.setOnClickListener(v -> callbacks.onQuickActionPlaceholder("Documents (Phase 7)"));
             return;
         }

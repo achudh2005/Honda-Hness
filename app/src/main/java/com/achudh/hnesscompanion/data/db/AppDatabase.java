@@ -7,6 +7,7 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
 import com.achudh.hnesscompanion.data.dao.MotorcycleProfileDao;
+import com.achudh.hnesscompanion.data.dao.NavigationDao;
 import com.achudh.hnesscompanion.data.dao.OdometerEntryDao;
 import com.achudh.hnesscompanion.data.dao.RideDao;
 import com.achudh.hnesscompanion.data.dao.TripDao;
@@ -15,6 +16,8 @@ import com.achudh.hnesscompanion.data.entity.MotorcycleProfile;
 import com.achudh.hnesscompanion.data.entity.OdometerEntry;
 import com.achudh.hnesscompanion.data.entity.RideHistory;
 import com.achudh.hnesscompanion.data.entity.RideLocation;
+import com.achudh.hnesscompanion.data.entity.RouteHistory;
+import com.achudh.hnesscompanion.data.entity.SavedDestination;
 import com.achudh.hnesscompanion.data.entity.TripPlan;
 import com.achudh.hnesscompanion.data.entity.TripStop;
 import com.achudh.hnesscompanion.data.entity.UserSettings;
@@ -27,9 +30,11 @@ import com.achudh.hnesscompanion.data.entity.UserSettings;
                 RideHistory.class,
                 RideLocation.class,
                 TripPlan.class,
-                TripStop.class
+                TripStop.class,
+                SavedDestination.class,
+                RouteHistory.class
         },
-        version = 3,
+        version = 4,
         exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -45,6 +50,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract RideDao rideDao();
 
     public abstract TripDao tripDao();
+
+    public abstract NavigationDao navigationDao();
 
     public static AppDatabase getInstance(Context context) {
         if (instance == null) {

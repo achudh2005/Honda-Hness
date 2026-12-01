@@ -239,6 +239,13 @@ public class HomeFragment extends Fragment implements DashboardAdapter.Dashboard
     }
 
     @Override
+    public void onOpenVoiceAssistant() {
+        if (getView() != null) {
+            Navigation.findNavController(getView()).navigate(R.id.action_home_to_voice);
+        }
+    }
+
+    @Override
     public void onOpenLocationSettings() {
         try {
             startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));

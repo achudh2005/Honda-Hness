@@ -44,6 +44,9 @@
         <action
             android:id="@+id/action_home_to_bluetooth"
             app:destination="@id/bluetoothManagerFragment" />
+        <action
+            android:id="@+id/action_home_to_voice"
+            app:destination="@id/voiceAssistantFragment" />
     </fragment>
 
     <fragment
@@ -68,7 +71,16 @@
     <fragment
         android:id="@+id/navigateFragment"
         android:name="com.achudh.hnesscompanion.ui.navigate.NavigateFragment"
-        android:label="@string/nav_navigate" />
+        android:label="@string/nav_navigate">
+        <action
+            android:id="@+id/action_navigate_to_voice"
+            app:destination="@id/voiceAssistantFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/voiceAssistantFragment"
+        android:name="com.achudh.hnesscompanion.ui.voice.VoiceAssistantFragment"
+        android:label="Voice Assistant" />
 
     <fragment
         android:id="@+id/ridesFragment"

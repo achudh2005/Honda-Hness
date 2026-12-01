@@ -59,3 +59,17 @@
 - **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46652310206 — **Green** (57s), commit `63e4031`.
 - **Known bugs / workarounds:** None.
 - **Next phase plan:** Phase 5 – Smart Navigation (Module C) & Voice Assistant (Module D).
+
+## Phase 5 – Smart Navigation (Module C) & Voice Assistant (Module D)
+- **Date:** 2026-12-01
+- **Status:** Completed (CI Green)
+- **Implemented:**
+  - **Module C (Smart Navigation):** `SavedDestination`, `RouteHistory`, `NavigationDao`, `NavigationRepository` (DB v4), `PolylineDecoder`, `RouteResult`, `RoutesApiClient` (`TWO_WHEELER` with `DRIVE` fallback & alternative routes), `map_style_dark.json`, and `NavigateFragment` (Google Maps SDK dark style, Geocoder search, long-press pin, traffic toggle, Home/Work/College/Favourites/Recent places, speed safety lock >10 km/h, "Map key not configured" fallback banner, and "Start in Google Maps" `mode=l` hand-off).
+  - **Module D (Voice Assistant):** `VoiceCommandParser` (deterministic offline-first command matcher with confirmation flags for ride/navigation commands) and `VoiceAssistantFragment` (user-initiated `SpeechRecognizer` preferring on-device recognition with immediate `destroy()`, `TextToSpeech` with transient ducking audio focus, manual fallback buttons for all commands, and speak/confirm toggles).
+- **Partly implemented / blocked:** In-app map tiles and Routes API route calculation require `MAPS_API_KEY` to be configured as a GitHub Secret / `local.properties`; without it, the app shows the setup guide and still supports Geocoder search, saved places, and "Start in Google Maps" hand-off.
+- **Tests run:**
+  - Automated: `PolylineDecoderTest` (2), `VoiceCommandParserTest` (3), plus all Phase 1–4 tests (27 total) passed in GitHub Actions `testDebugUnitTest`.
+  - Real device (iQOO Neo 10): Not tested on device yet.
+- **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46653477035 — **Green** (49s), commit `ba6b938`.
+- **Known bugs / workarounds:** None.
+- **Next phase plan:** Phase 6 – Maintenance Manager (Module G), Fuel Management (Module H) & Expense Manager (Module I).

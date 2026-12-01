@@ -73,3 +73,18 @@
 - **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46653477035 — **Green** (49s), commit `ba6b938`.
 - **Known bugs / workarounds:** None.
 - **Next phase plan:** Phase 6 – Maintenance Manager (Module G), Fuel Management (Module H) & Expense Manager (Module I).
+
+## Phase 6 – Maintenance Manager (Module G), Fuel Management (Module H) & Expense Manager (Module I)
+- **Date:** 2026-12-01
+- **Status:** Completed (CI Green)
+- **Implemented:**
+  - **Module G (Maintenance Manager):** `MaintenanceRecord`, `MaintenanceReminder`, `MaintenanceDao`, `MaintenanceRepository`, `ReminderStatusHelper`, `MaintenanceCheckWorker` (daily WorkManager + "Check Now" trigger), `ReminderActionReceiver` ("Mark Done" / "Snooze 1 day" notification actions), and `MaintenanceFragment` (8 default editable reminders, custom reminders, service history with linked `ExpenseRecord` sync).
+  - **Module H (Fuel Management):** `FuelRecord`, `FuelDao`, `FuelRepository`, `FuelMileageCalculator` (full-to-full method, plausibility `[10, 80] km/l`, mean & distance-weighted average, missing-odometer / check-entries reasons), and `FuelFragment` (auto-calculated editable total, station autocomplete, full-tank switch, mileage line chart, CSV export via SAF, linked `Petrol` expense sync).
+  - **Module I (Expense Manager):** `ExpenseRecord`, `ExpenseDao`, `ExpenseRepository`, and `ExpenseFragment` (categories, category filter, PieChart, total ownership expenses without double-counting, linked-record lock + "Open source" button, CSV export via SAF).
+- **Partly implemented / blocked:** Maintenance month calendar grid and Fuel/Maintenance summary numbers on Home Dashboard cards will be enriched in Phase 7 alongside Analytics (Module N).
+- **Tests run:**
+  - Automated: `FuelMileageCalculatorTest` (2), `ReminderStatusHelperTest` (2), plus all Phase 1–5 tests (31 total) passed in GitHub Actions `testDebugUnitTest`.
+  - Real device (iQOO Neo 10): Not tested on device yet.
+- **GitHub Actions:** https://github.com/achudh2005/Honda-Hness/actions/runs/46655198903 — **Green** (1m0s), commit `2f6bc19`.
+- **Known bugs / workarounds:** None.
+- **Next phase plan:** Phase 7 (Final Phase) – Call & Notification Management (Module K), Document Manager (Module M), Analytics & Reports (Module N), and Settings / Backup & Restore / Granular Delete (Module O).

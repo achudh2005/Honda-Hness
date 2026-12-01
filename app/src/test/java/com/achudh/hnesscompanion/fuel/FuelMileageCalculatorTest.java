@@ -15,8 +15,8 @@ public class FuelMileageCalculatorTest {
     @Test
     public void calculate_fullToFullWithIntermediatePartial_computesCorrectly() {
         FuelRecord f1 = rec(1, 10000L, 10000L, true);  // 1000.0 km, full
-        FuelRecord f2 = rec(2, 10150L, 4000L, false);  // 1015.0 km, 4.0 L partial
-        FuelRecord f3 = rec(3, 10360L, 5000L, true);   // 1036.0 km, 5.0 L full -> 360 km / 9.0 L = 40.0 km/l
+        FuelRecord f2 = rec(2, 11500L, 4000L, false);  // 1150.0 km, 4.0 L partial
+        FuelRecord f3 = rec(3, 13600L, 5000L, true);   // 1360.0 km, 5.0 L full -> 360 km / 9.0 L = 40.0 km/l
 
         FuelMileageCalculator.Summary sum = FuelMileageCalculator.calculate(Arrays.asList(f1, f2, f3));
         assertEquals(1, sum.validMileages.size());
